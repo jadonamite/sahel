@@ -10,25 +10,25 @@ const CARDS: { num: string; title: string; body: string; mock: Mock }[] = [
   {
     num: '01.',
     title: 'Snap, upload or paste',
-    body: 'Photo, PDF or the WhatsApp message. Sahel reads every line.',
+    body: 'A photo, PDF or WhatsApp message. Sahel reads the products, quantities and prices.',
     mock: 'read',
   },
   {
     num: '02.',
     title: 'Today’s customs rate',
-    body: 'The rate your clearing agent pays, read live.',
+    body: 'The exchange rate used for the import calculations, read from Nigeria Customs.',
     mock: 'rate',
   },
   {
     num: '03.',
     title: 'Every charge, line by line',
-    body: 'Duty, surcharge, CISS, ETLS and VAT on each item.',
+    body: 'See duty, surcharge, CISS, ETLS and VAT for each applicable item.',
     mock: 'charges',
   },
   {
     num: '04.',
     title: 'Real output, not the label',
-    body: 'What the panels make in your customer’s town.',
+    body: 'See how much electricity the panels could generate in your customer’s town, using satellite solar records.',
     mock: 'output',
   },
 ];
@@ -43,7 +43,7 @@ function MockFor({ mock }: { mock: Mock }) {
         </div>
         <div style={{ fontSize: 12, fontWeight: 600 }}>Ningbo Sunrise Energy Co., Ltd.</div>
         <div className="small tnum" style={{ fontSize: 12, marginTop: 4, lineHeight: 1.6 }}>
-          12 × 450 W panel · $62
+          12 × 450 W panels · $62 each
           <br />1 × inverter · $540
           <br />1 × lithium battery · $1,150
         </div>
@@ -56,8 +56,8 @@ function MockFor({ mock }: { mock: Mock }) {
           <span className="mock-label">Customs rate</span>
           <span className="badge">2 Dec 2026</span>
         </div>
-        <div className="tnum" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>₦1,382 = $1</div>
-        <div className="small" style={{ fontSize: 12, marginTop: 4 }}>Read live from Nigeria Customs</div>
+        <div className="tnum" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>$1 = ₦1,382</div>
+        <div className="small" style={{ fontSize: 12, marginTop: 4 }}>Read live from Nigeria Customs.</div>
       </div>
     );
   if (mock === 'charges')
@@ -68,11 +68,11 @@ function MockFor({ mock }: { mock: Mock }) {
           <span className="badge">HS 8504.40</span>
         </div>
         <div className="mock-top tnum" style={{ fontSize: 12 }}>
-          <span className="small" style={{ fontSize: 12 }}>Duty and charges</span>
+          <span className="small" style={{ fontSize: 12 }}>Duty and charges:</span>
           <span>$118.94</span>
         </div>
         <div className="mock-top tnum" style={{ fontSize: 12, marginTop: 4 }}>
-          <span className="small" style={{ fontSize: 12 }}>Landed</span>
+          <span className="small" style={{ fontSize: 12 }}>Estimated landed cost:</span>
           <span style={{ fontWeight: 600 }}>₦964,595</span>
         </div>
       </div>
@@ -81,12 +81,12 @@ function MockFor({ mock }: { mock: Mock }) {
     <div className="mock-panel">
       <div className="mock-top" style={{ marginBottom: 8 }}>
         <span className="mock-label">5.4 kW in Lagos</span>
-        <span className="badge">a year</span>
+        <span className="badge">Annual generation</span>
       </div>
       <div className="small tnum" style={{ fontSize: 12, display: 'grid', gap: 4 }}>
-        <span>Label 9,855 kWh</span>
+        <span>Manufacturer&rsquo;s label: 9,855 kWh</span>
         <span className="bar-track"><span className="bar-fill" style={{ display: 'block', width: '100%' }} /></span>
-        <span>Real 7,765 kWh</span>
+        <span>Estimated output: 7,765 kWh</span>
         <span className="bar-track"><span className="bar-fill is-gold" style={{ display: 'block', width: '79%' }} /></span>
       </div>
     </div>

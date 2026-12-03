@@ -30,7 +30,7 @@ export default function OpengraphImage() {
               <span>The real cost of a solar quote,</span>
               <span style={{ color: '#f5b700' }}>before you pay.</span>
             </div>
-            <div style={{ fontSize: 26, color: 'rgba(255,248,230,0.85)' }}>Landed naira and real output for your customer&apos;s town.</div>
+            <div style={{ fontSize: 26, color: 'rgba(255,248,230,0.85)' }}>Import costs, landed naira and expected solar output for your customer&apos;s town.</div>
           </div>
         </div>
       </div>

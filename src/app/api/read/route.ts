@@ -22,21 +22,21 @@ export async function POST(request: Request) {
       const bytes = await file.arrayBuffer();
       if (file.type === "application/pdf") {
         const text = await pdfText(bytes);
-        if (text.length < 20) return fail("This PDF is a scan with no text in it. Send a photo of the page instead.", 422);
+        if (text.length < 20) return fail("This PDF is a scan without selectable text. Send a photo of the page instead.", 422);
         read = await readText(text, key);
       } else if (IMAGE.test(file.type)) {
         read = await readImage(bytes, file.type, key);
       } else {
-        return fail("Send a photo, a PDF or paste the message.", 415);
+        return fail("Send a photo, PDF or paste the supplier's message.", 415);
       }
     } else if (pasted.length >= 10) {
       read = await readText(pasted, key);
     } else {
-      return fail("Add a photo, a PDF or paste the supplier's message.", 400);
+      return fail("Send a photo, PDF or paste the supplier's message.", 400);
     }
-    if (read.lines.length === 0) return fail("No priced lines were found. Check it is the quote, or enter it by hand.", 422);
+    if (read.lines.length === 0) return fail("No priced products were found. Check that this is the quotation or enter the details by hand.", 422);
     return Response.json({ read }, { headers: { "Cache-Control": "no-store" } });
   } catch {
-    return fail("Sahel could not read that just now. Try again, or enter it by hand.", 503);
+    return fail("Sahel couldn't read that just now. Try again or enter the details by hand.", 503);
   }
 }

@@ -14,16 +14,16 @@ import { PillLink } from '@/ui/kit/PillButton';
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const PEOPLE = [
-  { label: 'You', body: 'A price to quote from, and your margin on it.' },
-  { label: 'Your customer', body: 'Real kWh a year, priced against their generator.' },
-  { label: 'Your supplier', body: 'Hard numbers for the next price talk.' },
+  { label: 'You', body: 'Know your estimated landed cost, set your selling price and see the margin on the installation.' },
+  { label: 'Your customer', body: 'Show them how much electricity the system could generate in a year and how that compares with their generator.' },
+  { label: 'Your supplier', body: 'Use a clearer breakdown of product and import costs when negotiating your next order.' },
 ];
 
 const FAQ = [
-  { title: 'What do I need?', body: 'The quote and the town. Add your selling price to see your margin.' },
-  { title: 'What does it price?', body: 'Solar panels, inverters and lithium batteries.' },
-  { title: 'Which towns?', body: '63 towns across all 36 states and Abuja.' },
-  { title: 'What does it cost?', body: 'Nothing.' },
+  { title: 'What do I need?', body: 'Your supplier’s quote and the town where the equipment will be installed. Add your selling price to see your estimated margin.' },
+  { title: 'What products can Sahel check?', body: 'Solar panels, inverters and lithium batteries.' },
+  { title: 'Which towns are supported?', body: '63 towns across all 36 states and Abuja.' },
+  { title: 'What does it cost?', body: 'Nothing. Sahel is free to use.' },
 ];
 
 export default function Home() {
@@ -44,11 +44,11 @@ export default function Home() {
           <HeroPhoto alt="Two installers in hard hats fitting solar panels on a flat city rooftop" priority />
           <div>
             <h1 className="display" style={{ maxWidth: '15ch', marginInline: 'auto' }}>
-              The real cost of a solar quote, <em>before you pay.</em>
+              Know what your solar equipment will cost in Nigeria.
             </h1>
             <p className="lede measure" style={{ margin: '24px auto 32px', color: 'rgb(255 248 230 / 0.9)' }}>
-              Send the supplier&rsquo;s quote. Get the landed price in naira and what the panels really make in your
-              customer&rsquo;s town.
+              Send your supplier&rsquo;s quote. Sahel calculates the estimated import costs, landed price and expected solar
+              output for your customer&rsquo;s town.
             </p>
             <PillLink href="/check" className="pill-gold">Check a quote</PillLink>
           </div>
@@ -65,7 +65,8 @@ export default function Home() {
               </h2>
             </div>
             <p className="lede">
-              Freight, duty and every port charge, at today&rsquo;s customs rate.
+              Your supplier&rsquo;s price is only part of the cost. Sahel works out the import charges and freight to estimate
+              what the equipment will cost when it gets here.
             </p>
           </div>
         </Reveal>
@@ -84,7 +85,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="lede">
-              Freight, supplier, weather and your margin, in one report.
+              Get your import costs, freight estimate, supplier checks, local weather and expected margin in one report.
             </p>
           </div>
         </Reveal>
@@ -139,7 +140,7 @@ export default function Home() {
               <span className="eyebrow">FAQ</span>
               <h2 className="head">Questions answered.</h2>
               <p className="lede" style={{ margin: '16px 0 24px' }}>
-                Ready to try one?
+                Have a supplier&rsquo;s quote ready?
               </p>
               <PillLink href="/check" variant="ghost">Check a quote</PillLink>
               <Scatter count={13} offset={6} style={{ top: '45%' }} />
@@ -162,10 +163,10 @@ export default function Home() {
             <Paint variant="dusk" id="cta" />
             <div>
               <h2 className="head" style={{ maxWidth: '17ch', marginInline: 'auto' }}>
-                Check the next quote <em style={{ color: '#f5b700' }}>before you pay.</em>
+                Know the cost of your next solar order <em style={{ color: '#f5b700' }}>before you commit.</em>
               </h2>
               <p className="lede measure" style={{ margin: '24px auto 32px', color: 'rgb(255 248 230 / 0.88)' }}>
-                Landed cost and real output, in one report.
+                Import costs, expected solar output and your margin, in one report.
               </p>
               <PillLink href="/check" className="pill-gold">Check a quote</PillLink>
             </div>

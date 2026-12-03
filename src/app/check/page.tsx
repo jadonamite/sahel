@@ -9,7 +9,7 @@ export default function Check() {
       <section className="sh-hero" style={{ paddingTop: 16 }}>
         <span className="eyebrow">New check</span>
         <h1 className="sh-h1">Check a quote</h1>
-        <p className="sh-lede">Send the supplier&rsquo;s quote. Sahel reads it.</p>
+        <p className="sh-lede">Send your supplier&rsquo;s quote. Sahel reads the details and prepares them for checking.</p>
       </section>
       <QuoteReader />
     </div>

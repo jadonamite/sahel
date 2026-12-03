@@ -1,10 +1,10 @@
 import { Reveal } from './Reveal';
 
 const INPUTS = [
-  { name: 'Photo', how: 'Camera or gallery', body: 'Printed or on screen.' },
-  { name: 'PDF', how: 'Upload', body: 'Proforma or quotation sheet.' },
-  { name: 'WhatsApp message', how: 'Paste', body: 'As the supplier sent it.' },
-  { name: 'Screenshot', how: 'Any app', body: 'Alibaba chat, email or spreadsheet.' },
+  { name: 'Photo', how: 'Camera or gallery', body: 'A printed quotation or a photo on your phone.' },
+  { name: 'PDF', how: 'Upload', body: 'A proforma invoice or quotation sheet.' },
+  { name: 'WhatsApp message', how: 'Paste', body: 'Copy and paste the supplier’s message directly.' },
+  { name: 'Screenshot', how: 'Any app', body: 'An Alibaba chat, email or spreadsheet containing the quotation.' },
 ];
 
 export function InputsGrid() {

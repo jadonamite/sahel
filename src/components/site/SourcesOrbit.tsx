@@ -7,14 +7,14 @@ import { Reveal } from './Reveal';
 type Node = { name: string; role: string; angle: number };
 
 const NODES: Node[] = [
-  { name: 'Nigeria Customs', role: 'Exchange rate of the day', angle: 270 },
-  { name: 'PVGIS', role: 'Satellite solar record, EU JRC', angle: 315 },
-  { name: 'Telegraph', role: 'Open data network, paid per answer', angle: 0 },
-  { name: 'OFAC', role: 'US Treasury sanctions list', angle: 45 },
-  { name: 'GLEIF', role: 'Global company registry', angle: 90 },
-  { name: 'Open-Meteo', role: 'Dust and haze forecast', angle: 135 },
-  { name: 'Apapa', role: 'Port waiting time', angle: 180 },
-  { name: 'Base', role: 'Pays for each answer in USDC', angle: 225 },
+  { name: 'Nigeria Customs', role: 'Daily customs exchange rate.', angle: 270 },
+  { name: 'PVGIS', role: 'Satellite solar records and photovoltaic performance estimates from the EU Joint Research Centre.', angle: 315 },
+  { name: 'Telegraph', role: 'Data network used to retrieve information and pay for individual answers.', angle: 0 },
+  { name: 'OFAC', role: 'US Treasury sanctions list.', angle: 45 },
+  { name: 'GLEIF', role: 'Global company identification and LEI records.', angle: 90 },
+  { name: 'Open-Meteo', role: 'Dust and haze forecast.', angle: 135 },
+  { name: 'Apapa', role: 'Port waiting-time information.', angle: 180 },
+  { name: 'Base', role: 'Blockchain network used for USDC payments.', angle: 225 },
 ];
 
 const BANDS = [
@@ -35,7 +35,7 @@ export function SourcesOrbit() {
         <div style={{ marginBottom: 32 }}>
           <span className="eyebrow">Live data</span>
           <h2 className="head" style={{ maxWidth: '18ch', marginInline: 'auto' }}>
-            Fresh numbers on every check
+            The data behind every check
           </h2>
         </div>
       </Reveal>
@@ -162,7 +162,7 @@ export function SourcesOrbit() {
       <p className="small" style={{ marginTop: 24, minHeight: 24 }} aria-live="polite">
         {hovered ? (
           <>
-            <strong style={{ color: 'var(--ink)' }}>{hovered.name}</strong>: {hovered.role}
+            <strong style={{ color: 'var(--ink)' }}>{hovered.name}:</strong> {hovered.role}
           </>
         ) : (
           'Tap a source'

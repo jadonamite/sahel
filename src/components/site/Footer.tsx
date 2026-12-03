@@ -14,7 +14,7 @@ const COLUMNS = [
   {
     title: 'Data',
     links: [
-      { label: 'Duty oracle', href: '/oracle' },
+      { label: 'Duty calculations', href: '/oracle' },
       { label: 'Nigeria Customs', href: 'https://customs.gov.ng' },
       { label: 'PVGIS solar data', href: 'https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en' },
     ],
@@ -37,7 +37,7 @@ export function Footer() {
           <div>
             <Wordmark size={24} />
             <p className="small measure-narrow" style={{ marginTop: 12 }}>
-              The real cost of a solar quote, before you pay.
+              Understand the real cost of your solar quote.
             </p>
           </div>
           {COLUMNS.map((column) => (

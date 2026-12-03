@@ -16,11 +16,11 @@ type Source = (typeof SOURCES)[number]["id"];
 type Line = { kind: ReadKind; description: string; qty: string; price: string; watts: string };
 const KIND_LABEL: Record<ReadKind, string> = { panel: "Panels", inverter: "Inverter", battery: "Battery", other: "Other" };
 const STEPS = [
-  "Customs exchange rate for today",
-  "Solar output for the town from satellite records",
-  "Freight and port wait on Telegraph",
-  "Supplier check on Telegraph",
-  "Dust forecast on Telegraph",
+  "Getting today's customs exchange rate",
+  "Checking solar output for your customer's town against satellite records",
+  "Getting freight and port waiting-time information from Telegraph",
+  "Checking the supplier against available records",
+  "Getting the dust forecast",
 ];
 
 // Phones send large photos. Scale to 1800 px on the long side before upload.
@@ -72,7 +72,7 @@ export function QuoteReader() {
     try {
       const res = await fetch("/api/read", { method: "POST", body: form });
       const body = (await res.json().catch(() => ({}))) as { read?: ReadQuote; error?: string };
-      if (!res.ok || !body.read) throw new Error(body.error ?? "Sahel could not read that. Try again, or enter it by hand.");
+      if (!res.ok || !body.read) throw new Error(body.error ?? "Sahel couldn't read that just now. Try again or enter the details by hand.");
       const r = body.read;
       setSupplier(r.supplier);
       setCurrency(r.currency);
@@ -80,7 +80,7 @@ export function QuoteReader() {
       setLeft(r.lines.filter((l) => l.kind === "other").map((l) => l.description || "Unnamed line"));
       setStage("review");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Sahel could not read that. Try again.");
+      setError(err instanceof Error ? err.message : "Sahel couldn't read that just now. Try again or enter the details by hand.");
       setStage("send");
     }
   }
@@ -90,7 +90,7 @@ export function QuoteReader() {
     setError("");
     const n = (s: string) => (s.trim() === "" ? undefined : Number(s.replace(/,/g, "")));
     if (!supplier.trim()) return setError("Add the supplier's name.");
-    if (lines.length === 0) return setError("Add at least one panel, inverter or battery line.");
+    if (lines.length === 0) return setError("Add at least one panel, inverter or battery.");
     setStage("checking");
     try {
       const res = await fetch("/api/check", {
@@ -102,10 +102,10 @@ export function QuoteReader() {
         }),
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok || !body.id) throw new Error(body.error ?? "The check did not finish. Try again.");
+      if (!res.ok || !body.id) throw new Error(body.error ?? "The check couldn't be completed. Try again.");
       window.location.href = `/q/${body.id}`;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "The check did not finish. Try again.");
+      setError(err instanceof Error ? err.message : "The check couldn't be completed. Try again.");
       setStage("review");
     }
   }
@@ -125,8 +125,8 @@ export function QuoteReader() {
           </div>
           {source === "paste" ? (
             <label className="sh-field">
-              <span>The supplier&rsquo;s message</span>
-              <textarea className="sh-input qr-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste the WhatsApp message, email or chat here" rows={7} />
+              <span>Supplier&rsquo;s message</span>
+              <textarea className="sh-input qr-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste the WhatsApp message, email or chat here." rows={7} />
             </label>
           ) : (
             <label className="qr-drop">
@@ -137,21 +137,21 @@ export function QuoteReader() {
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               />
               <strong>{file ? file.name : source === "photo" ? "Take or choose a photo" : "Choose the PDF"}</strong>
-              <span>{file ? "Tap to change it" : source === "photo" ? "The quote, a screenshot or a printed page" : "Proforma invoice or quotation sheet"}</span>
+              <span>{file ? "Tap to change it." : source === "photo" ? "The quote, a screenshot or a printed page." : "Proforma invoice or quotation sheet."}</span>
             </label>
           )}
         </div>
         <div className="sh-field">
-          <span>Where it will be installed</span>
+          <span>Where will it be installed?</span>
           <SelectMenu label="Town" value={town} options={towns} onChange={setTown} searchable searchPlaceholder="Search towns" />
         </div>
         <div className="sh-submit">
           {stage === "reading" && (
-            <ul className="sh-steps" aria-live="polite"><li><span className="sh-dot" aria-hidden="true" />Reading the quote</li></ul>
+            <ul className="sh-steps" aria-live="polite"><li><span className="sh-dot" aria-hidden="true" />Reading...</li></ul>
           )}
           {error && <p className="sh-error" role="alert">{error}</p>}
-          <PillButton type="submit" disabled={stage === "reading"}>{stage === "reading" ? "Reading" : "Read the quote"}</PillButton>
-          <button type="button" className="qr-link" onClick={() => setManual(true)}>Enter it by hand instead</button>
+          <PillButton type="submit" disabled={stage === "reading"}>{stage === "reading" ? "Reading..." : "Read the quote"}</PillButton>
+          <button type="button" className="qr-link" onClick={() => setManual(true)}>Enter the details by hand instead</button>
         </div>
       </form>
     );
@@ -187,7 +187,7 @@ export function QuoteReader() {
           </div>
         ))}
         {left.length > 0 && (
-          <p className="qr-left">Not in the check: {left.join(", ")}.</p>
+          <p className="qr-left">Not included in this check: {left.join(", ")}.</p>
         )}
       </div>
 
@@ -196,7 +196,7 @@ export function QuoteReader() {
         <div className="sh-group" style={{ marginTop: 12 }}>
           <div className="sh-row2">
             <label className="sh-field"><span>Your price to the customer (₦)</span><input className="sh-input" inputMode="decimal" value={sell} onChange={(e) => setSell(e.target.value)} /></label>
-            <label className="sh-field"><span>Freight quoted (USD)</span><input className="sh-input" inputMode="decimal" value={freight} onChange={(e) => setFreight(e.target.value)} placeholder="Sahel finds it" /></label>
+            <label className="sh-field"><span>Freight quoted (USD)</span><input className="sh-input" inputMode="decimal" value={freight} onChange={(e) => setFreight(e.target.value)} placeholder="Sahel finds it." /></label>
           </div>
           <label className="sh-field"><span>Petrol where they live (₦ per litre)</span><input className="sh-input" inputMode="decimal" value={petrol} onChange={(e) => setPetrol(e.target.value)} /></label>
         </div>
@@ -209,7 +209,7 @@ export function QuoteReader() {
           </ul>
         )}
         {error && <p className="sh-error" role="alert">{error}</p>}
-        <PillButton type="submit" disabled={stage === "checking"}>{stage === "checking" ? "Checking the quote" : "Run the check"}</PillButton>
+        <PillButton type="submit" disabled={stage === "checking"}>{stage === "checking" ? "Checking the quote..." : "Run the check"}</PillButton>
         <button type="button" className="qr-link" onClick={() => { setStage("send"); setError(""); }} disabled={stage === "checking"}>Send a different quote</button>
       </div>
     </form>

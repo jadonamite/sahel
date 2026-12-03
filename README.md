@@ -2,6 +2,10 @@
 
 Sahel checks a solar quote from a Chinese supplier before a Nigerian installer pays for it.
 
+[![Watch the demo](https://img.youtube.com/vi/4JaCrQv9Ri0/hqdefault.jpg)](https://youtu.be/4JaCrQv9Ri0)
+
+Demo video: https://youtu.be/4JaCrQv9Ri0
+
 Send the supplier's quote as a photo, a PDF or the pasted message, and pick the town where the system will go. Sahel reads the supplier and each line (panels with their watts, inverters, lithium batteries), you correct anything, and the check runs. Sahel returns:
 
 - The landed cost in naira, line by line: price at the port, freight and insurance, duty, the 7% surcharge on the duty, 1% CISS, 0.5% ETLS and 7.5% VAT where it applies, converted at the exchange rate Nigeria Customs publishes for that day.

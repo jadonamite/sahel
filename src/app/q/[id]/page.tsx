@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { loadCheck } from "../../../server/check";
-import { Mark } from "../../../ui/Mark";
-import { Foot } from "../../../ui/Foot";
 import { PillLink } from "../../../ui/kit/PillButton";
 import { LIFETIME_YEARS } from "../../../core/quote";
 import { LABEL_SUN_HOURS } from "../../../core/yield";
@@ -32,7 +30,6 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="sh">
-      <header className="sh-top"><a className="sh-brand" href="/"><Mark />Sahel</a></header>
 
       <section className="rp-head">
         <p className="rp-kicker">{input.supplier} · installed in {townName} · {r.kwp} kW of panels</p>
@@ -126,10 +123,9 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         </section>
 
         <div className="rp-actions">
-          <PillLink href="/">Check another quote</PillLink>
+          <PillLink href="/check">Check another quote</PillLink>
         </div>
       </div>
-      <Foot />
     </div>
   );
 }

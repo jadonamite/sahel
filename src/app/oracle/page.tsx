@@ -1,13 +1,10 @@
-import { Mark } from "../../ui/Mark";
-import { Foot } from "../../ui/Foot";
 import { TARIFF, SURCHARGE_PCT_OF_DUTY, CISS_PCT_OF_FOB, ETLS_PCT_OF_CIF, VAT_PCT } from "../../core/duty";
 
-export const metadata = { title: "Duty oracle · Sahel" };
+export const metadata = { title: "Duty oracle · Sahel", alternates: { canonical: "/oracle" } };
 
 export default function Oracle() {
   return (
     <div className="sh">
-      <header className="sh-top"><a className="sh-brand" href="/"><Mark />Sahel</a></header>
       <section className="sh-hero">
         <h1 className="sh-h1">Nigerian import duty, as a signed answer.</h1>
         <p className="sh-lede">
@@ -32,7 +29,6 @@ export default function Oracle() {
           <p className="rp-p" style={{ fontSize: 14 }}>On every line: {SURCHARGE_PCT_OF_DUTY}% surcharge on the duty, {CISS_PCT_OF_FOB}% CISS on the port price, {ETLS_PCT_OF_CIF}% ETLS on the value with freight and insurance. Exchange rate from api.customs.gov.ng.</p>
         </section>
       </div>
-      <Foot />
     </div>
   );
 }

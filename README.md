@@ -2,7 +2,7 @@
 
 Sahel checks a solar quote from a Chinese supplier before a Nigerian installer pays for it.
 
-Enter the supplier, the town where the system will go, and what is on the quote: panels (watts, count, price), inverters and lithium batteries. Sahel returns:
+Send the supplier's quote as a photo, a PDF or the pasted message, and pick the town where the system will go. Sahel reads the supplier and each line (panels with their watts, inverters, lithium batteries), you correct anything, and the check runs. Sahel returns:
 
 - The landed cost in naira, line by line: price at the port, freight and insurance, duty, the 7% surcharge on the duty, 1% CISS, 0.5% ETLS and 7.5% VAT where it applies, converted at the exchange rate Nigeria Customs publishes for that day.
 - What the panels will really produce in that town in a year, from the EU JRC PVGIS satellite record (2005-2023), against the "label watts for 5 hours a day" figure quotes are often sold on. Heat loss is shown on its own.
@@ -52,6 +52,7 @@ pnpm test
 | `AGENT_PRIVATE_KEY` | Test wallet that pays for Telegraph answers and signs oracle answers |
 | `ORACLE_PRIVATE_KEY` | Optional separate key for oracle signatures |
 | `PAY_RAIL`, `PAY_NETWORK`, `PAY_ASSET`, `PAY_MAX_PER_CALL`, `ESCROW_NETWORK` | x402 payment settings |
+| `GROQ_API_KEY` | Reads a quote from a photo, PDF or pasted message |
 | `SITE_URL` | Public address used in page metadata |
 
 ## Layout

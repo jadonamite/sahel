@@ -76,3 +76,27 @@ describe("freight", () => {
     expect(big.usd).toBe(3200);
   });
 });
+
+import { cleanRead, parseReply } from "../src/core/read";
+
+describe("quote reading", () => {
+  it("keeps priced lines, reads watts from the description and drops junk", () => {
+    const q = cleanRead(parseReply('Here it is ```json\n{"supplier":" Helios Co. ","currency":"usd","terms":"FOB Ningbo","lines":[' +
+      '{"kind":"panel","description":"Mono 550W module","qty":"24","unitPrice":"61.50","watts":null},' +
+      '{"kind":"inverter","description":"8kW hybrid","qty":2,"unitPrice":715},' +
+      '{"kind":"battery","description":"LiFePO4","qty":0,"unitPrice":1280},' +
+      '{"kind":"cable","description":"PV cable","qty":1,"unitPrice":"$95"}]}\n```'));
+    expect(q.supplier).toBe("Helios Co.");
+    expect(q.currency).toBe("USD");
+    expect(q.lines).toEqual([
+      { kind: "panel", description: "Mono 550W module", qty: 24, unitPrice: 61.5, watts: 550 },
+      { kind: "inverter", description: "8kW hybrid", qty: 2, unitPrice: 715 },
+      { kind: "other", description: "PV cable", qty: 1, unitPrice: 95 },
+    ]);
+  });
+
+  it("moves a panel with no readable watts to other", () => {
+    const q = cleanRead({ lines: [{ kind: "panel", description: "Solar module", qty: 4, unitPrice: 60 }] });
+    expect(q.lines[0].kind).toBe("other");
+  });
+});

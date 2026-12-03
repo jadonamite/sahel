@@ -80,3 +80,21 @@
 .lg { max-width: 640px; margin: 0 auto; padding: 16px; }
 .lg h1 { font-family: var(--font-head); }
 @media (max-width: 560px) { .rp-wide { display: none; } .rp-table { font-size: 13px; } .rp-table th, .rp-table td { padding: 12px 4px; } }
+
+/* Quote reader */
+.qr-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: var(--sand); }
+.qr-seg button { min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; }
+.qr-seg button[aria-selected="true"] { background: var(--accent); color: var(--charcoal); }
+.qr-drop { position: relative; display: grid; gap: 4px; place-items: center; text-align: center; min-height: 160px; padding: 24px 16px; border: 2px dashed var(--line); border-radius: var(--radius-m); background: var(--sand); cursor: pointer; }
+.qr-drop:hover, .qr-drop:focus-within { border-color: var(--accent); }
+.qr-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.qr-drop strong { font-size: 17px; }
+.qr-drop span { font-size: 14px; color: var(--ink-2); }
+.qr-text { min-height: 168px; padding: 12px 16px; resize: vertical; line-height: 1.5; }
+.qr-link { min-height: 44px; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.qr-line-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.qr-remove { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 14px; cursor: pointer; }
+.qr-desc { margin: -4px 0 0; font-size: 14px; color: var(--ink-2); }
+.qr-left { margin: 0; font-size: 14px; color: var(--ink-2); }
+.qr-warn { margin: 0; padding: 12px 16px; border-radius: var(--radius-s); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); font-size: 14px; }
+.qr-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }

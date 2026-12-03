@@ -30,3 +30,8 @@ export function databaseUrl(env: Env = process.env): string {
   if (!env.DATABASE_URL) throw new Error("Missing configuration: DATABASE_URL");
   return env.DATABASE_URL;
 }
+
+export function groqKey(env: Env = process.env): string {
+  if (!env.GROQ_API_KEY) throw new Error("Missing configuration: GROQ_API_KEY");
+  return env.GROQ_API_KEY;
+}

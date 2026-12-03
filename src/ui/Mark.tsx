@@ -1,0 +1,11 @@
+// Sun low behind three bands of dust.
+export function Mark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="15" r="9" fill="var(--sun)" />
+      <rect x="3" y="17" width="26" height="2.5" rx="1.25" fill="var(--sand)" />
+      <rect x="6" y="21.5" width="20" height="2.5" rx="1.25" fill="var(--sand)" />
+      <rect x="9" y="26" width="14" height="2.5" rx="1.25" fill="var(--haze)" />
+    </svg>
+  );
+}

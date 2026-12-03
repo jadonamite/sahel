@@ -4,17 +4,17 @@ import { useState } from 'react';
 import { Mark } from '@/ui/Mark';
 import { Reveal } from './Reveal';
 
-type Node = { name: string; role: string; angle: number };
+type Node = { name: string; role: string; angle: number; logo: string; w?: number };
 
 const NODES: Node[] = [
-  { name: 'Nigeria Customs', role: 'Daily customs exchange rate.', angle: 270 },
-  { name: 'PVGIS', role: 'Satellite solar records and photovoltaic performance estimates from the EU Joint Research Centre.', angle: 315 },
-  { name: 'Telegraph', role: 'Data network used to retrieve information and pay for individual answers.', angle: 0 },
-  { name: 'OFAC', role: 'US Treasury sanctions list.', angle: 45 },
-  { name: 'GLEIF', role: 'Global company identification and LEI records.', angle: 90 },
-  { name: 'Open-Meteo', role: 'Dust and haze forecast.', angle: 135 },
-  { name: 'Apapa', role: 'Port waiting-time information.', angle: 180 },
-  { name: 'Base', role: 'Blockchain network used for USDC payments.', angle: 225 },
+  { name: 'Nigeria Customs', role: 'Daily customs exchange rate.', angle: 270, logo: '/logos/nigeria-customs.webp', w: 72 },
+  { name: 'PVGIS', role: 'Satellite solar records and photovoltaic performance estimates from the EU Joint Research Centre.', angle: 315, logo: '/logos/european-commission.svg', w: 128 },
+  { name: 'Telegraph', role: 'Data network used to retrieve information and pay for individual answers.', angle: 0, logo: '/logos/telegraph.webp' },
+  { name: 'OFAC', role: 'US Treasury sanctions list.', angle: 45, logo: '/logos/treasury.webp' },
+  { name: 'GLEIF', role: 'Global company identification and LEI records.', angle: 90, logo: '/logos/gleif.svg' },
+  { name: 'Open-Meteo', role: 'Dust and haze forecast.', angle: 135, logo: '/logos/open-meteo.webp' },
+  { name: 'Apapa', role: 'Port waiting-time information.', angle: 180, logo: '/logos/npa.webp', w: 64 },
+  { name: 'Base', role: 'Blockchain network used for USDC payments.', angle: 225, logo: '/logos/base.svg' },
 ];
 
 const BANDS = [
@@ -123,6 +123,7 @@ export function SourcesOrbit() {
                     position: 'absolute',
                     left: `calc(50% + ${Math.cos(rad) * RADIUS}px)`,
                     top: `calc(50% + ${Math.sin(rad) * RADIUS}px)`,
+                    width: 'max-content',
                     transform: 'translate(-50%, -50%)',
                     zIndex: isHovered ? 30 : 5,
                     cursor: 'pointer',
@@ -133,9 +134,9 @@ export function SourcesOrbit() {
                       style={{
                         display: 'grid',
                         placeItems: 'center',
-                        minWidth: 88,
-                        minHeight: 48,
-                        padding: '8px 16px',
+                        minWidth: 64,
+                        minHeight: 64,
+                        padding: 12,
                         borderRadius: 16,
                         background: '#fffdf7',
                         color: '#1c1c1c',
@@ -149,7 +150,8 @@ export function SourcesOrbit() {
                         transition: 'transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease',
                       }}
                     >
-                      {node.name}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={node.logo} alt={node.name} width={node.w ?? 40} height={40} style={{ width: node.w ?? 40, height: 40, objectFit: 'contain', borderRadius: 8 }} />
                     </div>
                   </div>
                 </div>

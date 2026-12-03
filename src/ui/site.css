@@ -1078,3 +1078,13 @@ a {
     background: #fffdf7;
   }
 }
+
+@media (max-width: 620px) {
+  .cards .card {
+    min-height: auto !important;
+  }
+
+  .cards button.card {
+    min-height: 240px !important;
+  }
+}

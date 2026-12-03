@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { Paint } from './Paint';
 
 const STEPS = [
-  { num: '01', label: 'Send the quote', caption: 'A photo, a PDF or the pasted message. Pick the town where it will be installed.' },
-  { num: '02', label: 'Check what was read', caption: 'Every line the supplier quoted, ready to correct before the check runs.' },
-  { num: '03', label: 'Read the report', caption: 'Landed naira, real output and cost per kWh, with the detail one tap away.' },
+  { num: '01', label: 'Send the quote', caption: 'Photo, PDF or the pasted message.' },
+  { num: '02', label: 'Check what was read', caption: 'Fix anything before it runs.' },
+  { num: '03', label: 'Read the report', caption: 'Landed naira, real output, cost per kWh.' },
 ];
 
 const SOURCES = ['Photo', 'PDF', 'Paste'] as const;

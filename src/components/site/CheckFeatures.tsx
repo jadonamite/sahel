@@ -4,22 +4,10 @@ import { useState } from 'react';
 import { Paint } from './Paint';
 
 const ITEMS = [
-  {
-    title: 'Your share of the container',
-    body: 'Sahel buys this month’s 40 ft container rate from China to Apapa and charges your order its share by volume, so a part load never pays for a full box.',
-  },
-  {
-    title: 'The supplier screened',
-    body: 'The supplier’s name is checked against the US Treasury sanctions list and the global company registry. When the registry has no record, the report tells you to ask for the business licence before you pay.',
-  },
-  {
-    title: 'The harmattan forecast',
-    body: 'The dust forecast for the town over the next two days, so you know whether this week’s output will sit below the monthly figure.',
-  },
-  {
-    title: 'Your margin, worked out',
-    body: 'Give your selling price and the report shows your margin in naira and as a percentage. Give the petrol price and it compares each kWh with running a generator.',
-  },
+  { title: 'Your freight share', body: 'This month’s container rate to Apapa, split by your load.' },
+  { title: 'Supplier screened', body: 'Sanctions list and company registry, before you pay.' },
+  { title: 'Harmattan forecast', body: 'Dust for the next two days in your customer’s town.' },
+  { title: 'Your margin', body: 'Profit at your price, and cost per kWh against a generator.' },
 ];
 
 function Screen({ active }: { active: number }) {

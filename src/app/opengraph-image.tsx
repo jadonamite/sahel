@@ -4,7 +4,7 @@ import { ImageResponse } from 'next/og';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = "Sahel: know what a solar quote really costs before the money leaves";
+export const alt = "Sahel: the real cost of a solar quote, before you pay";
 
 export default function OpengraphImage() {
   const font = readFileSync(join(process.cwd(), 'src/assets/og-switzer-700.ttf'));
@@ -27,10 +27,10 @@ export default function OpengraphImage() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
             <div style={{ display: 'flex', flexDirection: 'column', fontSize: 60, lineHeight: 1.05, letterSpacing: -1, fontWeight: 700, color: '#fff8e6' }}>
-              <span>Know what a solar quote really costs,</span>
-              <span style={{ color: '#f5b700' }}>before the money leaves.</span>
+              <span>The real cost of a solar quote,</span>
+              <span style={{ color: '#f5b700' }}>before you pay.</span>
             </div>
-            <div style={{ fontSize: 26, color: 'rgba(255,248,230,0.85)' }}>Landed cost in naira and real output for your customer&apos;s town.</div>
+            <div style={{ fontSize: 26, color: 'rgba(255,248,230,0.85)' }}>Landed naira and real output for your customer&apos;s town.</div>
           </div>
         </div>
       </div>

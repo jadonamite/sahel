@@ -14,29 +14,16 @@ import { PillLink } from '@/ui/kit/PillButton';
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const PEOPLE = [
-  { label: 'You', body: 'A landed price to quote from, line by line, and your margin at the price you plan to charge.' },
-  { label: 'Your customer', body: 'The kWh a year their roof will really produce, and what each one costs next to their petrol generator.' },
-  { label: 'Your supplier', body: 'The freight share, the duty on each line and the landed total, so the next call is about numbers.' },
+  { label: 'You', body: 'A price to quote from, and your margin on it.' },
+  { label: 'Your customer', body: 'Real kWh a year, priced against their generator.' },
+  { label: 'Your supplier', body: 'Hard numbers for the next price talk.' },
 ];
 
 const FAQ = [
-  {
-    title: 'What do I need to start?',
-    body: 'The supplier’s quote and the town where the system will go. Your selling price and the local petrol price are optional, and they add your margin and the generator comparison.',
-  },
-  {
-    title: 'Which items does Sahel price?',
-    body: 'Solar panels, inverters and lithium batteries. Panels pay no duty and no VAT under Customs circular T&T/2024/18. Inverters and batteries are charged at their ECOWAS tariff bands, plus VAT.',
-  },
-  {
-    title: 'Which towns are covered?',
-    body: '63 towns across all 36 states and Abuja, from Lagos and Port Harcourt to Kano, Maiduguri and Sokoto.',
-  },
-  {
-    title: 'Do you keep my quote?',
-    body: 'Sahel keeps the finished check so the report link keeps working. The photo or file you send is read once and not stored.',
-  },
-  { title: 'What does a check cost?', body: 'Nothing. Sahel pays for the data it buys on each check.' },
+  { title: 'What do I need?', body: 'The quote and the town. Add your selling price to see your margin.' },
+  { title: 'What does it price?', body: 'Solar panels, inverters and lithium batteries.' },
+  { title: 'Which towns?', body: '63 towns across all 36 states and Abuja.' },
+  { title: 'What does it cost?', body: 'Nothing.' },
 ];
 
 export default function Home() {
@@ -57,11 +44,11 @@ export default function Home() {
           <HeroPhoto alt="Two installers in hard hats fitting solar panels on a flat city rooftop" priority />
           <div>
             <h1 className="display" style={{ maxWidth: '15ch', marginInline: 'auto' }}>
-              Know what a solar quote really costs, <em>before the money leaves.</em>
+              The real cost of a solar quote, <em>before you pay.</em>
             </h1>
             <p className="lede measure" style={{ margin: '24px auto 32px', color: 'rgb(255 248 230 / 0.9)' }}>
-              Send Sahel the supplier&rsquo;s quote as a photo, a PDF or the WhatsApp message. It works out the landed cost in
-              naira at today&rsquo;s customs rate, and how much electricity the panels will make in your customer&rsquo;s town.
+              Send the supplier&rsquo;s quote. Get the landed price in naira and what the panels really make in your
+              customer&rsquo;s town.
             </p>
             <PillLink href="/check" className="pill-gold">Check a quote</PillLink>
           </div>
@@ -78,9 +65,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="lede">
-              A supplier quote stops at the Chinese port and counts every panel at its label watts. Sahel adds the freight,
-              the duty and the port charges, converts at the rate Customs uses, and reads what the panels give under your
-              customer&rsquo;s sky.
+              Freight, duty and every port charge, at today&rsquo;s customs rate.
             </p>
           </div>
         </Reveal>
@@ -99,8 +84,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="lede">
-              Each check buys live answers on Telegraph, an open data network, and puts them into the same report as the duty
-              and the solar output.
+              Freight, supplier, weather and your margin, in one report.
             </p>
           </div>
         </Reveal>
@@ -116,9 +100,6 @@ export default function Home() {
             <h2 className="head" style={{ maxWidth: '18ch', marginInline: 'auto' }}>
               One report, three conversations
             </h2>
-            <p className="lede measure" style={{ marginTop: 16 }}>
-              The same check answers the questions you, your customer and your supplier will each ask.
-            </p>
           </div>
         </Reveal>
         <div className="cards cards-3">
@@ -181,10 +162,10 @@ export default function Home() {
             <Paint variant="dusk" id="cta" />
             <div>
               <h2 className="head" style={{ maxWidth: '17ch', marginInline: 'auto' }}>
-                Check the next quote <em style={{ color: '#f5b700' }}>before you pay for it.</em>
+                Check the next quote <em style={{ color: '#f5b700' }}>before you pay.</em>
               </h2>
               <p className="lede measure" style={{ margin: '24px auto 32px', color: 'rgb(255 248 230 / 0.88)' }}>
-                Send the quote, pick the town, and get the landed cost and the real output in one report.
+                Landed cost and real output, in one report.
               </p>
               <PillLink href="/check" className="pill-gold">Check a quote</PillLink>
             </div>

@@ -7,9 +7,9 @@ import '../ui/site.css';
 import '../ui/sahel.css';
 
 const SITE = process.env.SITE_URL ?? 'https://sahel.namite.xyz';
-const TITLE = 'Sahel: check a solar quote before you pay';
+const TITLE = 'Sahel: the real cost of a solar quote, before you pay';
 const DESCRIPTION =
-  "Send the supplier's quote as a photo, a PDF or a WhatsApp message. Sahel works out the landed cost in naira at today's customs rate and what the panels will really make in your customer's town.";
+  "Send the supplier's quote. Get the landed price in naira and what the panels really make in your customer's town.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

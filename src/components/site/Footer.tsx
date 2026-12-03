@@ -37,8 +37,7 @@ export function Footer() {
           <div>
             <Wordmark size={24} />
             <p className="small measure-narrow" style={{ marginTop: 12 }}>
-              Sahel checks a solar quote from China before a Nigerian installer pays for it: the landed cost in naira and the
-              real output in your customer&rsquo;s town.
+              The real cost of a solar quote, before you pay.
             </p>
           </div>
           {COLUMNS.map((column) => (

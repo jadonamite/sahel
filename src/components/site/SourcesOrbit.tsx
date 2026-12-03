@@ -35,12 +35,8 @@ export function SourcesOrbit() {
         <div style={{ marginBottom: 32 }}>
           <span className="eyebrow">Live data</span>
           <h2 className="head" style={{ maxWidth: '18ch', marginInline: 'auto' }}>
-            Checked against the sources that count
+            Fresh numbers on every check
           </h2>
-          <p className="lede measure" style={{ margin: '16px auto 0' }}>
-            Every check reads the customs rate of the day, the satellite record for the town and fresh answers bought on
-            Telegraph.
-          </p>
         </div>
       </Reveal>
 
@@ -169,7 +165,7 @@ export function SourcesOrbit() {
             <strong style={{ color: 'var(--ink)' }}>{hovered.name}</strong>: {hovered.role}
           </>
         ) : (
-          'Point at a source to see what it adds'
+          'Tap a source'
         )}
       </p>
     </section>

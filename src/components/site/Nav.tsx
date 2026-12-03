@@ -90,7 +90,7 @@ export function Nav() {
         <div className="mobile-cta">
           <PillLink href="/check" className="pill-block" onClick={closeMenu}>Check a quote</PillLink>
           <p className="small" style={{ margin: 0, textAlign: 'center' }}>
-            Landed cost in naira and real solar output, before you pay
+            The real cost of a solar quote, before you pay
           </p>
         </div>
       </div>

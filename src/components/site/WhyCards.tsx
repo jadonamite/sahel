@@ -9,26 +9,26 @@ type Mock = 'read' | 'rate' | 'charges' | 'output';
 const CARDS: { num: string; title: string; body: string; mock: Mock }[] = [
   {
     num: '01.',
-    title: 'Send it the way you got it',
-    body: 'Snap the quote, upload the PDF or paste the WhatsApp message. Sahel reads the supplier, the items, the watts, the quantities and the prices, and shows you what it read before it runs.',
+    title: 'Snap, upload or paste',
+    body: 'Photo, PDF or the WhatsApp message. Sahel reads every line.',
     mock: 'read',
   },
   {
     num: '02.',
-    title: 'Naira at the customs rate',
-    body: 'Converted at the exchange rate Nigeria Customs publishes for the day, the one your clearing agent pays at.',
+    title: 'Today’s customs rate',
+    body: 'The rate your clearing agent pays, read live.',
     mock: 'rate',
   },
   {
     num: '03.',
-    title: 'Every charge on its own line',
-    body: 'Duty, the 7% surcharge on it, 1% CISS, 0.5% ETLS and 7.5% VAT, for panels, inverters and batteries separately.',
+    title: 'Every charge, line by line',
+    body: 'Duty, surcharge, CISS, ETLS and VAT on each item.',
     mock: 'charges',
   },
   {
     num: '04.',
-    title: 'What the panels really make',
-    body: 'Nineteen years of satellite records for your customer’s town, with the output lost to heat shown on its own.',
+    title: 'Real output, not the label',
+    body: 'What the panels make in your customer’s town.',
     mock: 'output',
   },
 ];
@@ -121,7 +121,7 @@ export function WhyCards() {
                 transition: 'transform 320ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 320ms ease, background 320ms ease',
                 transform: isActive ? 'translateY(-4px)' : 'none',
                 boxShadow: isActive ? '0 20px 48px rgb(var(--shadow) / 0.14), 0 4px 12px rgb(var(--shadow) / 0.05)' : 'none',
-                minHeight: 340,
+                minHeight: 300,
               }}
             >
               {isActive ? (

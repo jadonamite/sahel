@@ -8,7 +8,8 @@ export const MIN_MARGIN_PCT = 10;
 export const TARGET_MARGIN_PCT = 20;
 
 export type Verdict = "pay" | "renegotiate" | "stop";
-export type Call = { verdict: Verdict; headline: string; reasons: string[]; asks: string[] };
+// `lead` is the one line shown under the verdict: the reason behind it, or for Good to pay the first thing to ask.
+export type Call = { verdict: Verdict; headline: string; lead?: string; reasons: string[]; asks: string[] };
 export type SupplierScreen = { sanctionsHit: boolean; registryFound: boolean } | undefined;
 
 const usd = (n: number, dp = 0) => `$${n.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp })}`;
@@ -28,14 +29,15 @@ export function makeCall(input: QuoteInput, report: Report, supplier: SupplierSc
   const reasons: string[] = [];
   const asks: string[] = [];
   let renegotiate = false;
+  let decisive: string | undefined;
+  const flag = (reason: string) => { renegotiate = true; decisive ??= reason; reasons.push(reason); };
 
   for (const item of input.items) {
     if (item.kind === "panel" && item.watts) {
       const perW = item.unitUsd / item.watts;
       const b = PANEL_USD_PER_W;
       if (perW > b.high) {
-        renegotiate = true;
-        reasons.push(`Panels at ${usd(perW, 3)} per watt, above the ${usd(b.fairLow, 2)} to ${usd(b.fairHigh, 2)} market. Ask for ${usd(b.fairHigh * item.watts, 2)} each.`);
+        flag(`Panels at ${usd(perW, 3)} per watt, above the ${usd(b.fairLow, 2)} to ${usd(b.fairHigh, 2)} market. Ask for ${usd(b.fairHigh * item.watts, 2)} each.`);
       } else if (perW > b.fairHigh) {
         reasons.push(`Panels at ${usd(perW, 3)} per watt, slightly above the ${usd(b.fairLow, 2)} to ${usd(b.fairHigh, 2)} market.`);
         asks.push(`Ask for ${usd(b.fairHigh * item.watts, 2)} per panel, the top of the market.`);
@@ -54,8 +56,7 @@ export function makeCall(input: QuoteInput, report: Report, supplier: SupplierSc
       const perKwh = item.unitUsd / kwh;
       const b = BATTERY_USD_PER_KWH;
       if (perKwh > b.high) {
-        renegotiate = true;
-        reasons.push(`Battery at ${usd(perKwh)} per kWh, above the ${usd(b.fairLow)} to ${usd(b.fairHigh)} market. Ask for ${usd(b.fairHigh * kwh)} each.`);
+        flag(`Battery at ${usd(perKwh)} per kWh, above the ${usd(b.fairLow)} to ${usd(b.fairHigh)} market. Ask for ${usd(b.fairHigh * kwh)} each.`);
       } else if (perKwh > b.fairHigh) {
         reasons.push(`Battery at ${usd(perKwh)} per kWh, slightly above the ${usd(b.fairLow)} to ${usd(b.fairHigh)} market.`);
         asks.push(`Ask for ${usd(b.fairHigh * kwh)} per battery, the top of the market.`);
@@ -71,11 +72,9 @@ export function makeCall(input: QuoteInput, report: Report, supplier: SupplierSc
   if (report.sellNgn !== undefined && report.marginPct !== undefined) {
     const target = report.landedNgn / (1 - TARGET_MARGIN_PCT / 100);
     if (report.marginPct < 0) {
-      renegotiate = true;
-      reasons.push(`The landed cost is above your price to the customer. Charge ${naira(target)} for a ${TARGET_MARGIN_PCT}% margin.`);
+      flag(`The landed cost is above your price to the customer. Charge ${naira(target)} for a ${TARGET_MARGIN_PCT}% margin.`);
     } else if (report.marginPct < MIN_MARGIN_PCT) {
-      renegotiate = true;
-      reasons.push(`Your margin is ${report.marginPct}%. Charge ${naira(target)} for ${TARGET_MARGIN_PCT}%.`);
+      flag(`Your margin is ${report.marginPct}%. Charge ${naira(target)} for ${TARGET_MARGIN_PCT}%.`);
     } else {
       reasons.push(`Your margin is ${report.marginPct}% at your price.`);
     }
@@ -84,8 +83,9 @@ export function makeCall(input: QuoteInput, report: Report, supplier: SupplierSc
   if (supplier && !supplier.registryFound) asks.push("Ask the supplier for its business licence before you pay.");
 
   if (supplier?.sanctionsHit) {
-    return { verdict: "stop", headline: "Don't pay", reasons: ["The supplier matches the US Treasury sanctions list.", ...reasons], asks };
+    const sanctions = "The supplier matches the US Treasury sanctions list.";
+    return { verdict: "stop", headline: "Don't pay", lead: sanctions, reasons: [sanctions, ...reasons], asks };
   }
-  if (renegotiate) return { verdict: "renegotiate", headline: "Renegotiate", reasons, asks };
-  return { verdict: "pay", headline: "Good to pay", reasons, asks };
+  if (renegotiate) return { verdict: "renegotiate", headline: "Renegotiate", lead: decisive, reasons, asks };
+  return { verdict: "pay", headline: "Good to pay", lead: asks[0] ?? reasons[0], reasons, asks };
 }

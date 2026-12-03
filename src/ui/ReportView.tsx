@@ -21,7 +21,7 @@ export function ReportView({ check }: { check: Check }) {
   const maxMonth = Math.max(...r.site.monthly);
   const below = Math.round(r.shortfallPct);
   const call = makeCall(input, r, vendor ? { sanctionsHit: vendor.sanctionsHit, registryFound: !(vendor.identityAmbiguous || vendor.verdict !== 'Verified') } : undefined);
-  const lead = call.verdict === 'pay' ? call.asks[0] ?? call.reasons[0] : call.reasons.find((x) => /above|below your|margin is|sanctions/i.test(x)) ?? call.reasons[0];
+  const lead = call.lead;
 
   return (
     <AppShell step="report" actions={<PillLink href="/check">Check another quote</PillLink>}>

@@ -151,3 +151,14 @@ describe("the agent's call, near the market edge", () => {
     expect(c.asks[0]).toContain("$58.50");
   });
 });
+
+describe("the line under the verdict", () => {
+  it("is the reason that made it Renegotiate, not an earlier line", () => {
+    const c = makeCall({ supplier: "x", townId: "lagos", items: [
+      { kind: "panel", hs: "8541.43", description: "", qty: 12, unitUsd: 62, watts: 450 },
+      { kind: "battery", hs: "8507.60", description: "Lithium battery 5kWh", qty: 1, unitUsd: 1150 },
+    ] }, { landedNgn: 1 } as Report, undefined);
+    expect(c.verdict).toBe("renegotiate");
+    expect(c.lead).toContain("Battery at $230 per kWh");
+  });
+});

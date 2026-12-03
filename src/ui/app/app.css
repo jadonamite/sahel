@@ -52,8 +52,8 @@ body:has(.ap) { background: var(--frame); }
 .ap-row:first-child { border-top: 0; }
 button.ap-row { cursor: pointer; }
 button.ap-row:hover { background: var(--card); }
-.ap-row > span:first-child { min-width: 0; }
-.ap-row small { display: block; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-row > span:first-child { flex: 1; min-width: 0; }
+.ap-row small { display: block; font-size: 13px; color: var(--ink-2); }
 .ap-row b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ap-row .is-good { color: var(--good); }
 .ap-caret { flex: none; color: var(--ink-3); }
@@ -128,3 +128,9 @@ textarea.ap-input { min-height: 148px; padding: 12px 16px; resize: none; line-he
 @media (prefers-reduced-transparency: reduce) {
   .ap-sheet::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(0 0 0 / 0.75); }
 }
+
+/* The agent's call. */
+.ap-call { justify-self: center; margin: 4px 0 0; padding: 8px 20px; border-radius: 999px; font-size: 17px; font-weight: 700; }
+.ap-call.is-pay { background: rgb(47 107 60 / 0.14); color: var(--good); }
+.ap-call.is-renegotiate { background: var(--accent); color: var(--charcoal); }
+.ap-call.is-stop { background: rgb(163 50 31 / 0.14); color: var(--bad); }

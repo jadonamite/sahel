@@ -11,6 +11,10 @@ Send the supplier's quote as a photo, a PDF or the pasted message, and pick the 
 - A supplier screen against the US Treasury OFAC list and the GLEIF company registry.
 - Apapa port waiting time and a 40 ft container freight rate, with a part load charged its share by volume.
 
+## The call
+
+Each report opens with a call: Good to pay, Renegotiate or Don't pay. Panels are compared with the FOB China module price (about $0.10 to $0.13 per watt, OPIS and InfoLink, November 2026) and lithium rack batteries with supplier listings (about $105 to $145 per kWh). A sanctions match stops the payment; a price well above the market or a margin under 10% means renegotiate, with the price to ask for. Prices well below the market and a supplier with no registry record come with what to ask before paying.
+
 ## Telegraph
 
 Each check buys four answers on Telegraph and pays for each with test USDC over x402. The report lists every purchase with its miner, price, payment transaction and signal hash.

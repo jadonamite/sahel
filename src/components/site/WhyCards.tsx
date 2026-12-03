@@ -84,7 +84,7 @@ function MockFor({ mock }: { mock: Mock }) {
         <span className="badge">Annual generation</span>
       </div>
       <div className="small tnum" style={{ fontSize: 12, display: 'grid', gap: 4 }}>
-        <span>Manufacturer&rsquo;s label: 9,855 kWh</span>
+        <span>Sold as: 9,855 kWh</span>
         <span className="bar-track"><span className="bar-fill" style={{ display: 'block', width: '100%' }} /></span>
         <span>Estimated output: 7,765 kWh</span>
         <span className="bar-track"><span className="bar-fill is-gold" style={{ display: 'block', width: '79%' }} /></span>

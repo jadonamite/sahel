@@ -143,7 +143,7 @@ export function HowItWorks() {
               <div className="mock-big" style={{ marginTop: 0 }}>₦4,333,193</div>
               <div style={{ marginTop: 8 }}>
                 <div className="mock-row"><span className="small">Estimated annual output:</span><span>7,765 kWh</span></div>
-                <div className="mock-row"><span className="small">Against the label:</span><span>21% below manufacturer&rsquo;s label</span></div>
+                <div className="mock-row"><span className="small">Against the label:</span><span>21% below what it&rsquo;s sold as</span></div>
                 <div className="mock-row"><span className="small">Cost per kWh over 25 years, solar:</span><span>₦24</span></div>
                 <div className="mock-row"><span className="small">Petrol generator:</span><span>₦630</span></div>
               </div>

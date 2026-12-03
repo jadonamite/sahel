@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dutyFor, tariffLine } from "../src/core/duty";
 import { parseCustomsRates } from "../src/core/fx";
 import { lifetimeKwh, parsePvgis } from "../src/core/yield";
-import { buildReport, validateQuote } from "../src/core/quote";
+import { buildReport, validateQuote, type QuoteInput, type Report } from "../src/core/quote";
 
 describe("duty", () => {
   it("charges no duty or VAT on panels but still levies CISS and ETLS", () => {
@@ -98,5 +98,56 @@ describe("quote reading", () => {
   it("moves a panel with no readable watts to other", () => {
     const q = cleanRead({ lines: [{ kind: "panel", description: "Solar module", qty: 4, unitPrice: 60 }] });
     expect(q.lines[0].kind).toBe("other");
+  });
+});
+
+import { batteryKwh, makeCall } from "../src/core/call";
+
+describe("the agent's call", () => {
+  const base = (items: QuoteInput["items"], extra: Partial<QuoteInput> = {}): QuoteInput => ({ supplier: "Helios", townId: "lagos", items, ...extra });
+  const report = (r: Partial<Report> = {}) => ({ landedNgn: 10_000_000, ...r }) as Report;
+  const panel = (unitUsd: number, watts = 550) => ({ kind: "panel" as const, hs: "8541.43", description: "", qty: 24, unitUsd, watts });
+
+  it("reads battery energy from kWh or from volts and amp-hours", () => {
+    expect(batteryKwh("LiFePO4 10kWh rack")).toBe(10);
+    expect(batteryKwh("51.2V 200Ah rack")).toBe(10.24);
+    expect(batteryKwh("lithium battery")).toBeUndefined();
+  });
+
+  it("says pay when prices sit in the market and the margin holds", () => {
+    const c = makeCall(base([panel(61.5)]), report({ sellNgn: 15_000_000, marginPct: 33.3 }), { sanctionsHit: false, registryFound: true });
+    expect(c.verdict).toBe("pay");
+    expect(c.asks).toEqual([]);
+  });
+
+  it("says renegotiate on dear panels and names the price to ask for", () => {
+    const c = makeCall(base([panel(110)]), report(), { sanctionsHit: false, registryFound: true });
+    expect(c.verdict).toBe("renegotiate");
+    expect(c.reasons[0]).toContain("Ask for $71.50 each");
+  });
+
+  it("says renegotiate when the landed cost passes the selling price", () => {
+    const c = makeCall(base([panel(61.5)]), report({ sellNgn: 9_000_000, marginPct: -11.1 }), undefined);
+    expect(c.verdict).toBe("renegotiate");
+    expect(c.reasons.at(-1)).toContain("₦12,500,000");
+  });
+
+  it("asks for proof on a price below the market and for a licence with no registry record", () => {
+    const c = makeCall(base([panel(30)]), report(), { sanctionsHit: false, registryFound: false });
+    expect(c.verdict).toBe("pay");
+    expect(c.asks).toHaveLength(2);
+  });
+
+  it("says stop on a sanctions match", () => {
+    expect(makeCall(base([panel(61.5)]), report(), { sanctionsHit: true, registryFound: true }).verdict).toBe("stop");
+  });
+});
+
+describe("the agent's call, near the market edge", () => {
+  it("asks for the top of the market when panels sit just above it", () => {
+    const c = makeCall({ supplier: "x", townId: "lagos", items: [{ kind: "panel", hs: "8541.43", description: "", qty: 12, unitUsd: 62, watts: 450 }] }, { landedNgn: 1 } as Report, undefined);
+    expect(c.verdict).toBe("pay");
+    expect(c.reasons[0]).toContain("slightly above");
+    expect(c.asks[0]).toContain("$58.50");
   });
 });

@@ -4,6 +4,7 @@ import { AppShell } from './app/AppShell';
 import { Details } from './app/Sheet';
 import type { Check } from '../server/check';
 import type { DustReading, VendorCheck } from '../telegraph/buys';
+import { makeCall } from '../core/call';
 
 const naira = (n: number) => `₦${Math.round(n).toLocaleString('en-NG')}`;
 const usd = (n: number) => `$${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
@@ -19,19 +20,22 @@ export function ReportView({ check }: { check: Check }) {
   const port = by.port?.ok ? (by.port.value as number) : undefined;
   const maxMonth = Math.max(...r.site.monthly);
   const below = Math.round(r.shortfallPct);
+  const call = makeCall(input, r, vendor ? { sanctionsHit: vendor.sanctionsHit, registryFound: !(vendor.identityAmbiguous || vendor.verdict !== 'Verified') } : undefined);
+  const lead = call.verdict === 'pay' ? call.asks[0] ?? call.reasons[0] : call.reasons.find((x) => /above|below your|margin is|sanctions/i.test(x)) ?? call.reasons[0];
 
   return (
     <AppShell step="report" actions={<PillLink href="/check">Check another quote</PillLink>}>
       <div className="ap-head">
-        <p className="ap-eyebrow">{townName} · {r.kwp} kW</p>
-        <p className="ap-sub">{input.supplier}</p>
+        <p className="ap-eyebrow">{townName} · {r.kwp} kW · {input.supplier}</p>
+        <p className={`ap-call is-${call.verdict}`}>{call.headline}</p>
+        {lead && <p className="ap-sub">{lead}</p>}
         <h1 className="ap-big">{naira(r.landedNgn)}</h1>
         <p className="ap-sub">Estimated landed cost · $1 = {naira(r.fx.rate)}</p>
       </div>
 
       <div className="ap-rows">
         <div className="ap-row">
-          <span><small>{below > 0 ? `${below}% below manufacturer’s label` : 'A year'}</small>Estimated annual output</span>
+          <span><small>{below > 0 ? `${below}% below what it’s sold as` : 'A year'}</small>Estimated annual output</span>
           <b>{r.realKwhYear.toLocaleString('en-NG')} kWh</b>
         </div>
         <div className="ap-row">
@@ -44,13 +48,15 @@ export function ReportView({ check }: { check: Check }) {
             <b className={r.marginNgn > 0 ? 'is-good' : ''}>{naira(r.marginNgn)} · {r.marginPct}%</b>
           </div>
         )}
-        <div className="ap-row">
-          <span><small>US Treasury OFAC list</small>Supplier check</span>
-          <b className={vendor && !vendor.sanctionsHit ? 'is-good' : ''}>{vendor ? (vendor.sanctionsHit ? 'Match found' : 'No match') : 'Not checked'}</b>
-        </div>
       </div>
 
       <div className="ap-links">
+        <Details label="Why, and what to ask" title={call.headline}>
+          {call.reasons.map((x) => <p key={x}>{x}</p>)}
+          <p>Supplier check: {vendor ? (vendor.sanctionsHit ? 'match found on the US Treasury OFAC list.' : 'no match on the US Treasury OFAC list.') : 'not checked.'}</p>
+          {call.asks.length > 0 && <p className="ap-label">What to ask</p>}
+          {call.asks.map((x) => <p key={x}>{x}</p>)}
+        </Details>
         <Details label="Line by line" title="Line by line">
           {r.lines.map((l, i) => (
             <div className="ap-line" key={i}>
@@ -67,7 +73,7 @@ export function ReportView({ check }: { check: Check }) {
         <Details label="Output by month" title={`Output in ${townName}`}>
           <div className="ap-bars">
             <div className="ap-bar-row">
-              <span>Manufacturer&rsquo;s label</span><span>{r.labelKwhYear.toLocaleString('en-NG')} kWh</span>
+              <span>What it&rsquo;s sold as</span><span>{r.labelKwhYear.toLocaleString('en-NG')} kWh</span>
               <span className="bar-track"><span className="bar-fill" style={{ display: 'block', width: '100%' }} /></span>
             </div>
             <div className="ap-bar-row">
